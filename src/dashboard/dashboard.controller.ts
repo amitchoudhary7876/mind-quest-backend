@@ -9,17 +9,32 @@ export class DashboardController {
 
   @Get('stats')
   async getStats(@Request() req) {
-    return this.dashboardService.getStats(req.user.userId);
+    try {
+      return this.dashboardService.getStats(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Get('leaderboard')
   async getLeaderboard(@Query('limit') limit?: string) {
-    const limitNum = limit ? parseInt(limit, 10) : 10;
-    return this.dashboardService.getLeaderboard(limitNum);
+    try {
+      const limitNum = limit ? parseInt(limit, 10) : 10;
+      return this.dashboardService.getLeaderboard(limitNum);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Get('achievements')
   async getAchievements(@Request() req) {
-    return this.dashboardService.getAchievements(req.user.userId);
+    try {
+      return this.dashboardService.getAchievements(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 }

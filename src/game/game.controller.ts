@@ -1,4 +1,11 @@
-import { Controller, Get, Post, Body, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  UseGuards,
+  Request,
+} from '@nestjs/common';
 import { GameService } from './game.service';
 import { AnswerQuestionDto } from './dto/game.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -10,21 +17,41 @@ export class GameController {
 
   @Get('current-level')
   async getCurrentLevel(@Request() req) {
-    return this.gameService.getCurrentLevel(req.user.userId);
+    try {
+      return this.gameService.getCurrentLevel(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Post('answer')
   async answerQuestion(@Request() req, @Body() answerDto: AnswerQuestionDto) {
-    return this.gameService.answerQuestion(req.user.userId, answerDto);
+    try {
+      return this.gameService.answerQuestion(req.user.userId, answerDto);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Post('complete-level')
   async completeLevel(@Request() req) {
-    return this.gameService.completeLevel(req.user.userId);
+    try {
+      return this.gameService.completeLevel(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Get('progress')
   async getProgress(@Request() req) {
-    return this.gameService.getProgress(req.user.userId);
+    try {
+      return this.gameService.getProgress(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 }

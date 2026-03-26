@@ -1,4 +1,11 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { User } from '../auth/user.entity';
 
 @Entity('mini_games')
@@ -33,7 +40,7 @@ export class MiniGame {
   @CreateDateColumn({ name: 'played_at' })
   playedAt: Date;
 
-  @ManyToOne(() => User, user => user.miniGames)
+  @ManyToOne(() => User, (user) => user.miniGames)
   @JoinColumn({ name: 'user_id' })
   user: User;
 }

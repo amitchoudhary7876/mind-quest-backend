@@ -1,4 +1,12 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, OneToOne, OneToMany } from 'typeorm';
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+  OneToOne,
+  OneToMany,
+} from 'typeorm';
 import { UserProfile } from '../profile/user-profile.entity';
 import { GameProgress } from '../game/game-progress.entity';
 import { Level } from '../game/level.entity';
@@ -17,7 +25,12 @@ export class User {
   @Column({ unique: true, length: 100 })
   email: string;
 
-  @Column({ type: 'varchar', name: 'password_hash', nullable: true, length: 255 })
+  @Column({
+    type: 'varchar',
+    name: 'password_hash',
+    nullable: true,
+    length: 255,
+  })
   passwordHash: string | null;
 
   @Column({ name: 'is_verified', default: false })
@@ -41,24 +54,24 @@ export class User {
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 
-  @OneToOne(() => UserProfile, profile => profile.user)
+  @OneToOne(() => UserProfile, (profile) => profile.user)
   profile: UserProfile;
 
-  @OneToOne(() => GameProgress, progress => progress.user)
+  @OneToOne(() => GameProgress, (progress) => progress.user)
   gameProgress: GameProgress;
 
-  @OneToMany(() => Level, level => level.user)
+  @OneToMany(() => Level, (level) => level.user)
   levels: Level[];
 
-  @OneToMany(() => QuestionResponse, response => response.user)
+  @OneToMany(() => QuestionResponse, (response) => response.user)
   responses: QuestionResponse[];
 
-  @OneToMany(() => MiniGame, miniGame => miniGame.user)
+  @OneToMany(() => MiniGame, (miniGame) => miniGame.user)
   miniGames: MiniGame[];
 
-  @OneToMany(() => Friend, friend => friend.userOne)
+  @OneToMany(() => Friend, (friend) => friend.userOne)
   sentFriendRequests: Friend[];
 
-  @OneToMany(() => Friend, friend => friend.userTwo)
+  @OneToMany(() => Friend, (friend) => friend.userTwo)
   receivedFriendRequests: Friend[];
 }

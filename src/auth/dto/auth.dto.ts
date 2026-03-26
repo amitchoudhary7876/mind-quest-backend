@@ -1,4 +1,11 @@
-import { IsEmail, IsNotEmpty, IsString, MinLength, IsArray, IsOptional } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  MinLength,
+  IsArray,
+  IsOptional,
+} from 'class-validator';
 
 export class SignupDto {
   @IsNotEmpty()
@@ -33,7 +40,6 @@ export class VerifyOtpDto {
   @IsString()
   otp: string;
 }
-
 
 export class LoginDto {
   @IsNotEmpty()

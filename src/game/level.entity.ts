@@ -1,4 +1,12 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  ManyToOne,
+  JoinColumn,
+  OneToMany,
+} from 'typeorm';
 import { User } from '../auth/user.entity';
 import { QuestionResponse } from '../mini-game/question-response.entity';
 
@@ -28,10 +36,10 @@ export class Level {
   @Column({ type: 'json', nullable: true })
   questions: any[];
 
-  @ManyToOne(() => User, user => user.levels)
+  @ManyToOne(() => User, (user) => user.levels)
   @JoinColumn({ name: 'user_id' })
   user: User;
 
-  @OneToMany(() => QuestionResponse, response => response.level)
+  @OneToMany(() => QuestionResponse, (response) => response.level)
   responses: QuestionResponse[];
 }

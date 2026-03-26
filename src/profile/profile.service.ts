@@ -14,66 +14,89 @@ export class ProfileService {
     private userRepository: Repository<User>,
   ) {}
 
-  async createOrUpdateProfile(userId: string, createProfileDto: CreateProfileDto) {
-    const { age, gender, location, interests } = createProfileDto;
+  async createOrUpdateProfile(
+    userId: string,
+    createProfileDto: CreateProfileDto,
+  ) {
+    try {
+      const { age, gender, location, interests } = createProfileDto;
 
-    // Check if profile exists
-    let profile = await this.profileRepository.findOne({ where: { userId } });
+      // Check if profile exists
+      let profile = await this.profileRepository.findOne({ where: { userId } });
 
-    if (profile) {
-      // Update existing profile
-      profile.age = age;
-      profile.gender = gender;
-      if (location) profile.location = location;
-      profile.interests = interests;
-    } else {
-      // Create new profile
-      profile = this.profileRepository.create({
-        userId,
-        age,
-        gender,
-        location,
-        interests,
-      });
+      if (profile) {
+        // Update existing profile
+        profile.age = age;
+        profile.gender = gender;
+        if (location) profile.location = location;
+        profile.interests = interests;
+      } else {
+        // Create new profile
+        profile = this.profileRepository.create({
+          userId,
+          age,
+          gender,
+          location,
+          interests,
+        });
+      }
+
+      await this.profileRepository.save(profile);
+
+      // Mark user profile as complete
+      await this.userRepository.update(userId, { profileComplete: true });
+
+      return {
+        message: 'Profile saved successfully',
+        profile,
+      };
+    } catch (error) {
+      console.error(error);
+      throw error;
     }
-
-    await this.profileRepository.save(profile);
-
-    // Mark user profile as complete
-    await this.userRepository.update(userId, { profileComplete: true });
-
-    return {
-      message: 'Profile saved successfully',
-      profile,
-    };
   }
 
   async getProfile(userId: string) {
-    const profile = await this.profileRepository.findOne({
-      where: { userId },
-      relations: ['user'],
-    });
+    try {
+      const profile = await this.profileRepository.findOne({
+        where: { userId },
+        relations: ['user'],
+      });
 
-    if (!profile) {
-      throw new NotFoundException('Profile not found');
+      if (!profile) {
+        throw new NotFoundException('Profile not found');
+      }
+
+      return profile;
+    } catch (error) {
+      console.error(error);
+      throw error;
     }
-
-    return profile;
   }
 
-  async updateInterests(userId: string, updateInterestsDto: UpdateInterestsDto) {
-    const profile = await this.profileRepository.findOne({ where: { userId } });
+  async updateInterests(
+    userId: string,
+    updateInterestsDto: UpdateInterestsDto,
+  ) {
+    try {
+      const profile = await this.profileRepository.findOne({
+        where: { userId },
+      });
 
-    if (!profile) {
-      throw new NotFoundException('Profile not found');
+      if (!profile) {
+        throw new NotFoundException('Profile not found');
+      }
+
+      profile.interests = updateInterestsDto.interests;
+      await this.profileRepository.save(profile);
+
+      return {
+        message: 'Interests updated successfully',
+        interests: profile.interests,
+      };
+    } catch (error) {
+      console.error(error);
+      throw error;
     }
-
-    profile.interests = updateInterestsDto.interests;
-    await this.profileRepository.save(profile);
-
-    return {
-      message: 'Interests updated successfully',
-      interests: profile.interests,
-    };
   }
 }

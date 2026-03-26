@@ -1,4 +1,14 @@
-import { Controller, Post, Get, Body, UseGuards, Request, Param, Patch, Query } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Body,
+  UseGuards,
+  Request,
+  Param,
+  Patch,
+  Query,
+} from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { SocialService } from './social.service';
 import { FriendStatus } from '../auth/friend.entity';
@@ -10,12 +20,22 @@ export class SocialController {
 
   @Get('health')
   health() {
-    return { status: 'social service ok' };
+    try {
+      return { status: 'social service ok' };
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Post('request')
   sendRequest(@Request() req, @Body('email') email: string) {
-    return this.socialService.sendFriendRequest(req.user.userId, email);
+    try {
+      return this.socialService.sendFriendRequest(req.user.userId, email);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Post('handle/:id')
@@ -24,21 +44,53 @@ export class SocialController {
     @Param('id') id: string,
     @Body('status') status: FriendStatus.ACCEPTED | FriendStatus.REJECTED,
   ) {
-    return this.socialService.handleFriendRequest(req.user.userId, id, status);
+    try {
+      return this.socialService.handleFriendRequest(
+        req.user.userId,
+        id,
+        status,
+      );
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Get('friends')
   getFriends(@Request() req) {
-    return this.socialService.getFriends(req.user.userId);
+    try {
+      return this.socialService.getFriends(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Get('pending')
   getPending(@Request() req) {
-    return this.socialService.getPendingRequests(req.user.userId);
+    try {
+      return this.socialService.getPendingRequests(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Get('search')
-  searchUsers(@Request() req, @Query('q') q: string, @Query('offset') offset: string) {
-    return this.socialService.searchUsers(q, req.user.userId, offset ? parseInt(offset) : 0);
+  searchUsers(
+    @Request() req,
+    @Query('q') q: string,
+    @Query('offset') offset: string,
+  ) {
+    try {
+      return this.socialService.searchUsers(
+        q,
+        req.user.userId,
+        offset ? parseInt(offset) : 0,
+      );
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 }

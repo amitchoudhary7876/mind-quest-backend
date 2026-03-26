@@ -1,4 +1,11 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { User } from '../auth/user.entity';
 import { Level } from '../game/level.entity';
 
@@ -28,11 +35,11 @@ export class QuestionResponse {
   @CreateDateColumn({ name: 'answered_at' })
   answeredAt: Date;
 
-  @ManyToOne(() => User, user => user.responses)
+  @ManyToOne(() => User, (user) => user.responses)
   @JoinColumn({ name: 'user_id' })
   user: User;
 
-  @ManyToOne(() => Level, level => level.responses)
+  @ManyToOne(() => Level, (level) => level.responses)
   @JoinColumn({ name: 'level_id' })
   level: Level;
 }

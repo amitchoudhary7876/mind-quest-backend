@@ -1,4 +1,12 @@
-import { IsNotEmpty, IsNumber, IsString, IsArray, IsOptional, Min, Max } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  IsArray,
+  IsOptional,
+  Min,
+  Max,
+} from 'class-validator';
 
 export class CreateProfileDto {
   @IsNotEmpty()

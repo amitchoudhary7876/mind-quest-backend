@@ -7,10 +7,7 @@ import { Friend } from '../auth/friend.entity';
 import { ChatModule } from '../chat/chat.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([User, Friend]),
-    ChatModule
-  ],
+  imports: [TypeOrmModule.forFeature([User, Friend]), ChatModule],
   controllers: [SocialController],
   providers: [SocialService],
   exports: [SocialService],

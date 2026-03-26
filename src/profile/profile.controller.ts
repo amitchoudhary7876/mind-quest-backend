@@ -1,4 +1,12 @@
-import { Controller, Post, Get, Patch, Body, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Patch,
+  Body,
+  UseGuards,
+  Request,
+} from '@nestjs/common';
 import { ProfileService } from './profile.service';
 import { CreateProfileDto, UpdateInterestsDto } from './dto/profile.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -9,17 +17,44 @@ export class ProfileController {
   constructor(private profileService: ProfileService) {}
 
   @Post()
-  async createProfile(@Request() req, @Body() createProfileDto: CreateProfileDto) {
-    return this.profileService.createOrUpdateProfile(req.user.userId, createProfileDto);
+  async createProfile(
+    @Request() req,
+    @Body() createProfileDto: CreateProfileDto,
+  ) {
+    try {
+      return this.profileService.createOrUpdateProfile(
+        req.user.userId,
+        createProfileDto,
+      );
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Get()
   async getProfile(@Request() req) {
-    return this.profileService.getProfile(req.user.userId);
+    try {
+      return this.profileService.getProfile(req.user.userId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   @Patch('interests')
-  async updateInterests(@Request() req, @Body() updateInterestsDto: UpdateInterestsDto) {
-    return this.profileService.updateInterests(req.user.userId, updateInterestsDto);
+  async updateInterests(
+    @Request() req,
+    @Body() updateInterestsDto: UpdateInterestsDto,
+  ) {
+    try {
+      return this.profileService.updateInterests(
+        req.user.userId,
+        updateInterestsDto,
+      );
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 }

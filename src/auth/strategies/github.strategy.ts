@@ -12,8 +12,11 @@ export class GithubStrategy extends PassportStrategy(Strategy, 'github') {
   ) {
     super({
       clientID: configService.get('GITHUB_CLIENT_ID') || 'mock-client-id',
-      clientSecret: configService.get('GITHUB_CLIENT_SECRET') || 'mock-client-secret',
-      callbackURL: configService.get('GITHUB_CALLBACK_URL') || 'http://localhost:3003/auth/github/callback',
+      clientSecret:
+        configService.get('GITHUB_CLIENT_SECRET') || 'mock-client-secret',
+      callbackURL:
+        configService.get('GITHUB_CALLBACK_URL') ||
+        'http://localhost:3003/auth/github/callback',
       scope: ['user:email'],
     });
   }
@@ -24,7 +27,10 @@ export class GithubStrategy extends PassportStrategy(Strategy, 'github') {
     profile: any,
     done: Function,
   ): Promise<any> {
-    const { user, access_token } = await this.authService.validateSocialUser(profile, 'github');
+    const { user, access_token } = await this.authService.validateSocialUser(
+      profile,
+      'github',
+    );
     const payload = { user, access_token };
     done(null, payload);
   }

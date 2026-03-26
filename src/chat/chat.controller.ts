@@ -9,6 +9,11 @@ export class ChatController {
 
   @Get('history/:friendId')
   async getChatHistory(@Request() req, @Param('friendId') friendId: string) {
-    return this.chatService.getChatHistory(req.user.id, friendId);
+    try {
+      return this.chatService.getChatHistory(req.user.id, friendId);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 }

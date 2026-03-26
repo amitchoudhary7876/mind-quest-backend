@@ -12,8 +12,11 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
   ) {
     super({
       clientID: configService.get('GOOGLE_CLIENT_ID') || 'mock-client-id',
-      clientSecret: configService.get('GOOGLE_CLIENT_SECRET') || 'mock-client-secret',
-      callbackURL: configService.get('GOOGLE_CALLBACK_URL') || 'http://localhost:3003/auth/google/callback',
+      clientSecret:
+        configService.get('GOOGLE_CLIENT_SECRET') || 'mock-client-secret',
+      callbackURL:
+        configService.get('GOOGLE_CALLBACK_URL') ||
+        'http://localhost:3003/auth/google/callback',
       scope: ['email', 'profile'],
     });
   }
@@ -24,7 +27,10 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     profile: any,
     done: VerifyCallback,
   ): Promise<any> {
-    const { user, access_token } = await this.authService.validateSocialUser(profile, 'google');
+    const { user, access_token } = await this.authService.validateSocialUser(
+      profile,
+      'google',
+    );
     // We attach the full response including the token so controller can use it
     const payload = { user, access_token };
     done(null, payload);

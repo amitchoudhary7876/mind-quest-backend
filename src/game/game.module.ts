@@ -9,7 +9,14 @@ import { QuestionResponse } from '../mini-game/question-response.entity';
 import { UserProfile } from '../profile/user-profile.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([GameProgress, Level, QuestionResponse, UserProfile])],
+  imports: [
+    TypeOrmModule.forFeature([
+      GameProgress,
+      Level,
+      QuestionResponse,
+      UserProfile,
+    ]),
+  ],
   controllers: [GameController],
   providers: [GameService, AiService],
   exports: [GameService],

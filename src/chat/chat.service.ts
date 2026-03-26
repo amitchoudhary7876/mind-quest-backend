@@ -11,21 +11,31 @@ export class ChatService {
   ) {}
 
   async saveMessage(senderId: string, receiverId: string, content: string) {
-    const message = this.messageRepository.create({
-      senderId,
-      receiverId,
-      content,
-    });
-    return this.messageRepository.save(message);
+    try {
+      const message = this.messageRepository.create({
+        senderId,
+        receiverId,
+        content,
+      });
+      return this.messageRepository.save(message);
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 
   async getChatHistory(userOneId: string, userTwoId: string) {
-    return this.messageRepository.find({
-      where: [
-        { senderId: userOneId, receiverId: userTwoId },
-        { senderId: userTwoId, receiverId: userOneId },
-      ],
-      order: { createdAt: 'ASC' },
-    });
+    try {
+      return this.messageRepository.find({
+        where: [
+          { senderId: userOneId, receiverId: userTwoId },
+          { senderId: userTwoId, receiverId: userOneId },
+        ],
+        order: { createdAt: 'ASC' },
+      });
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
 }

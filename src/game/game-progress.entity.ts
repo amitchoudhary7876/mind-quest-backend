@@ -1,4 +1,11 @@
-import { Entity, Column, PrimaryGeneratedColumn, UpdateDateColumn, OneToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+  OneToOne,
+  JoinColumn,
+} from 'typeorm';
 import { User } from '../auth/user.entity';
 
 @Entity('game_progress')
@@ -27,7 +34,7 @@ export class GameProgress {
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 
-  @OneToOne(() => User, user => user.gameProgress)
+  @OneToOne(() => User, (user) => user.gameProgress)
   @JoinColumn({ name: 'user_id' })
   user: User;
 }
